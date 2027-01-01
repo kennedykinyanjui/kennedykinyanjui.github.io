@@ -337,7 +337,10 @@
 
 						<div class="sim-console">
 							<div class="sim-log" id="sim-log" aria-live="polite">
-								<p class="sim-log__line"><span class="sim-log__ts">[ready]</span> Click <strong>Simulate Deployment</strong> to trace a change from Git push to Grafana SLO telemetry.</p>
+								<p class="sim-log__line" data-log-step="0"><span class="sim-log__ts">[01]</span> git push origin main → awaiting run</p>
+								<p class="sim-log__line" data-log-step="1"><span class="sim-log__ts">[02]</span> ci &amp; veridian security gates → queued</p>
+								<p class="sim-log__line" data-log-step="2"><span class="sim-log__ts">[03]</span> launchpad canary rollout → queued</p>
+								<p class="sim-log__line" data-log-step="3"><span class="sim-log__ts">[04]</span> prometheus &amp; grafana SLO check → queued</p>
 							</div>
 
 							<div class="sim-grafana" aria-label="Simulated Grafana telemetry">
@@ -1296,13 +1299,14 @@
 				simTimers = [];
 			};
 
-			var addSimLog = function (ts, msg, ok) {
+			var setSimLog = function (idx, ts, msg, state) {
 				if (!simLog) return;
-				var p = document.createElement('p');
-				p.className = 'sim-log__line' + (ok ? ' is-ok' : '');
-				p.innerHTML = '<span class="sim-log__ts">[' + ts + ']</span> ' + msg;
-				simLog.appendChild(p);
-				simLog.scrollTop = simLog.scrollHeight;
+				var line = simLog.querySelector('[data-log-step="' + idx + '"]');
+				if (!line) return;
+				line.classList.remove('is-running', 'is-ok');
+				if (state === 'running') line.classList.add('is-running');
+				if (state === 'ok') line.classList.add('is-ok');
+				line.innerHTML = '<span class="sim-log__ts">[' + ts + ']</span> ' + msg;
 			};
 
 			var runPipelineSim = function () {
@@ -1319,7 +1323,10 @@
 					var lbl = s.querySelector('[data-state-label]');
 					if (lbl) lbl.textContent = 'Queued';
 				});
-				if (simLog) simLog.innerHTML = '';
+				setSimLog(0, '01', 'git push origin main → queued', '');
+				setSimLog(1, '02', 'ci &amp; veridian security gates → queued', '');
+				setSimLog(2, '03', 'launchpad canary rollout → queued', '');
+				setSimLog(3, '04', 'prometheus &amp; grafana SLO check → queued', '');
 				if (simSloBadge) {
 					simSloBadge.textContent = 'Streaming';
 					simSloBadge.classList.remove('is-healthy');
@@ -1328,23 +1335,23 @@
 				var plan = [
 					{
 						idx: 0, at: 80, doneAt: 750, dur: '0.4s',
-						startLog: ['00:00.1', 'git push origin main (commit <code>a4f8c2</code>) → webhook received'],
-						doneLog: ['00:00.5', 'Pipeline triggered automatically with signed commit verified', true]
+						startLog: ['00:00.1', 'git push <code>a4f8c2</code> → triggering pipeline…'],
+						doneLog: ['00:00.5', '✓ signed commit <code>a4f8c2</code> verified on main']
 					},
 					{
 						idx: 1, at: 850, doneAt: 1850, dur: '1.1s',
-						startLog: ['00:00.9', 'ci: building container image &amp; running unit tests…'],
-						doneLog: ['00:01.9', 'veridian: SAST, dependency &amp; IAM policy gates passed (0 critical CVEs)', true]
+						startLog: ['00:00.9', 'veridian: running tests, SAST &amp; CVE gates…'],
+						doneLog: ['00:01.9', '✓ build &amp; veridian gates passed (0 critical CVEs)']
 					},
 					{
 						idx: 2, at: 1950, doneAt: 3000, dur: '1.4s',
-						startLog: ['00:02.0', 'launchpad: rolling out canary 10% → 100% across Kubernetes clusters…'],
-						doneLog: ['00:03.1', 'cd: 6/6 pods healthy across AWS, Azure &amp; on-prem K8s (zero downtime)', true]
+						startLog: ['00:02.0', 'launchpad: canary 10% → 100% on K8s…'],
+						doneLog: ['00:03.1', '✓ 6/6 pods healthy across hybrid K8s clusters']
 					},
 					{
 						idx: 3, at: 3100, doneAt: 3950, dur: 'Live',
-						startLog: ['00:03.2', 'prometheus: scraping post-deploy SLIs into Grafana dashboard…'],
-						doneLog: ['00:04.0', 'grafana: p99 latency 39ms (&lt;150ms SLO) · 0.00% errors · release verified', true]
+						startLog: ['00:03.2', 'prometheus: scraping post-deploy SLIs…'],
+						doneLog: ['00:04.0', '✓ grafana SLO met · p99 39ms · 0.00% errors']
 					}
 				];
 
@@ -1354,7 +1361,7 @@
 						el.classList.add('is-running');
 						var lbl = el.querySelector('[data-state-label]');
 						if (lbl) lbl.textContent = 'Running';
-						addSimLog(step.startLog[0], step.startLog[1], false);
+						setSimLog(step.idx, step.startLog[0], step.startLog[1], 'running');
 					}, step.at));
 
 					simTimers.push(setTimeout(function () {
@@ -1363,7 +1370,7 @@
 						el.classList.add('is-done');
 						var lbl = el.querySelector('[data-state-label]');
 						if (lbl) lbl.textContent = '✓ ' + step.dur;
-						addSimLog(step.doneLog[0], step.doneLog[1], true);
+						setSimLog(step.idx, step.doneLog[0], step.doneLog[1], 'ok');
 
 						if (step.idx === 3) {
 							simRunning = false;

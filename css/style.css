@@ -995,21 +995,24 @@ kbd {
 }
 
 .sim-log {
-	padding: 0.95rem 1.25rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 0.45rem;
+	padding: 1rem 1.25rem;
 	border-right: 1px solid var(--border);
 	font-family: var(--font-mono);
 	font-size: 0.74rem;
-	line-height: 1.6;
-	color: var(--text-muted);
-	min-height: 9.25rem;
-	max-height: 10.5rem;
-	overflow-y: auto;
-	scrollbar-width: thin;
-	scrollbar-color: var(--border-strong) transparent;
+	line-height: 1.5;
+	color: var(--text-dim);
 }
 
-.sim-log__line + .sim-log__line {
-	margin-top: 0.3rem;
+.sim-log__line {
+	transition: color 0.2s ease;
+}
+
+.sim-log__line.is-running {
+	color: var(--accent-bright);
 }
 
 .sim-log__line.is-ok {
@@ -1017,8 +1020,12 @@ kbd {
 }
 
 .sim-log__ts {
+	color: var(--text-dim);
+	margin-right: 0.35rem;
+}
+
+.sim-log__line.is-running .sim-log__ts {
 	color: var(--accent);
-	margin-right: 0.3rem;
 }
 
 .sim-log__line.is-ok .sim-log__ts {
