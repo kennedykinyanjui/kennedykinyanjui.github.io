@@ -1,0 +1,31 @@
+name: Synthetic Uptime & Observability
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: Probe Live Site & Key Assets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check live endpoint, HTTP status & latency
+        run: |
+          URLS=(
+            "https://kennedykinyanjui.github.io/"
+            "https://kennedykinyanjui.github.io/css/style.css"
+            "https://kennedykinyanjui.github.io/og.jpg"
+            "https://kennedykinyanjui.github.io/Kennedy_Kinyanjui_Resume_2027.pdf"
+          )
+          for url in "${URLS[@]}"; do
+            read -r code total < <(curl -sS -o /dev/null -w "%{http_code} %{time_total}" --max-time 15 "$url")
+            echo "$url -> HTTP $code (${total}s)"
+            if [ "$code" != "200" ]; then
+              echo "::error::Synthetic probe failed for $url (HTTP $code)"
+              exit 1
+            fi
+          done

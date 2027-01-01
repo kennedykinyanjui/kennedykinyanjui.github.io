@@ -81,14 +81,19 @@ Pushing to `master` publishes the site. There is no staging environment and no
 CI, so changes are live within a minute or two of the push — preview locally
 first.
 
+## CI/CD & Observability
+
+- **`.github/workflows/ci.yml`** — runs on every push and pull request to `master`
+  to verify required site assets, validate HTML syntax, and check internal and
+  external links via Lychee.
+- **`.github/workflows/uptime.yml`** — scheduled synthetic probe running every
+  6 hours (and on manual dispatch) to verify HTTP 200 status and latency for the
+  live GitHub Pages endpoint and key assets.
+
 ## Known gaps
 
-- No automated checks. HTML validation, link checking and a Lighthouse budget
-  would fit comfortably in a GitHub Actions workflow.
 - Google Fonts is the only third-party request, and it cannot carry a
   subresource integrity hash. Self-hosting the two families would remove it.
-- There is no projects section. For a platform engineer this is the most
-  valuable thing the site could add.
 
 ## Licence
 

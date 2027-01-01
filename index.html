@@ -333,7 +333,7 @@
 							</div>
 						</article>
 
-						<article class="system-card system-card--wide glow-card" data-drawer="repatriation">
+						<article class="system-card glow-card" data-drawer="repatriation">
 							<div class="system-card__top">
 								<span class="system-card__eyebrow">Sovereign Infrastructure</span>
 								<span class="pill">Multi-Cluster K8s</span>
@@ -347,10 +347,28 @@
 								<ul class="tag-list">
 									<li>Data Sovereignty</li>
 									<li>FinOps</li>
-									<li>DevSecOps Tooling</li>
 									<li>Terraform</li>
 								</ul>
-								<button class="inspect-btn" type="button" data-open-drawer="repatriation">Inspect architecture <span aria-hidden="true">→</span></button>
+								<button class="inspect-btn" type="button" data-open-drawer="repatriation">Inspect flow <span aria-hidden="true">→</span></button>
+							</div>
+						</article>
+
+						<article class="system-card glow-card" data-drawer="site-ci">
+							<div class="system-card__top">
+								<span class="system-card__eyebrow">Live Site Automation</span>
+								<span class="pill">GitHub Actions</span>
+							</div>
+							<h3 class="system-card__title">Site CI/CD &amp; Synthetic Observability</h3>
+							<p class="system-card__desc">This site itself runs automated HTML validation, asset
+								integrity checks, link verification on every push, and scheduled synthetic uptime
+								probes monitoring HTTP status and response latency.</p>
+							<div class="system-card__footer">
+								<ul class="tag-list">
+									<li>CI Validation</li>
+									<li>Link Checks</li>
+									<li>Synthetic Probes</li>
+								</ul>
+								<button class="inspect-btn" type="button" data-open-drawer="site-ci">Inspect pipeline <span aria-hidden="true">→</span></button>
 							</div>
 						</article>
 					</div>
@@ -783,7 +801,15 @@
 	<footer class="footer">
 		<div class="shell footer__inner">
 			<p>© <span id="year">2027</span> Kennedy Kinyanjui</p>
-			<p class="footer__meta">Press <kbd>⌘K</kbd> for quick commands · Zero frameworks</p>
+			<div class="footer__right">
+				<a class="status-pill" href="https://github.com/kennedykinyanjui/kennedykinyanjui.github.io/actions" target="_blank" rel="noopener">
+					<span class="status-dot status-dot--sm" aria-hidden="true"></span>
+					<span>CI/CD Operational</span>
+					<span class="status-pill__sep" aria-hidden="true">·</span>
+					<span id="page-latency">Fast</span>
+				</a>
+				<p class="footer__meta">Press <kbd>⌘K</kbd> for quick commands</p>
+			</div>
 		</div>
 	</footer>
 
@@ -981,6 +1007,17 @@
 						{ stage: '03 · Controlled Migration & FinOps', detail: 'Repatriated 70+ dev microservices, 60+ UAT microservices and ~15 front-end apps per environment, saving KES 24M annually.' }
 					],
 					summary: 'Built to satisfy data sovereignty requirements in Kenya while lowering recurring public-cloud spend through disciplined FinOps and standardized Terraform + Kubernetes operations.'
+				},
+				'site-ci': {
+					eyebrow: 'GitHub Actions · CI/CD & Synthetic Monitoring',
+					title: 'Site Delivery & Observability Pipeline',
+					steps: [
+						{ stage: '01 · Git Push → Automated CI', detail: 'Every push and PR to master triggers GitHub Actions to validate HTML structure and verify all required assets (CSS, OG card, resume PDF).' },
+						{ stage: '02 · Automated Link Checking', detail: 'Lychee scans internal and external links so broken URLs or missing assets are caught automatically.' },
+						{ stage: '03 · Scheduled Synthetic Uptime Probes', detail: 'A scheduled workflow probes the live GitHub Pages endpoint and key assets every 6 hours, verifying HTTP 200 status and measuring response latency.' }
+					],
+					summary: 'Even this static personal site follows SRE and DevSecOps practices — automated validation on commit plus scheduled synthetic observability against production.',
+					link: { label: 'View live workflow runs on GitHub ↗', href: 'https://github.com/kennedykinyanjui/kennedykinyanjui.github.io/actions' }
 				}
 			};
 
@@ -994,6 +1031,9 @@
 					html += '<li class="flow-step"><span class="flow-step__stage">' + s.stage + '</span><p>' + s.detail + '</p></li>';
 				});
 				html += '</ol>';
+				if (item.link) {
+					html += '<a class="drawer__cta btn" href="' + item.link.href + '" target="_blank" rel="noopener">' + item.link.label + '</a>';
+				}
 				drawerBody.innerHTML = html;
 				drawer.hidden = false;
 				document.body.style.overflow = 'hidden';
@@ -1033,6 +1073,7 @@
 				{ label: 'Inspect Launchpad Architecture', group: 'Systems', run: function () { openDrawer('launchpad'); } },
 				{ label: 'Inspect Veridian Security Pipeline', group: 'Systems', run: function () { openDrawer('veridian'); } },
 				{ label: 'Inspect On-Premises Kubernetes Platform', group: 'Systems', run: function () { openDrawer('repatriation'); } },
+				{ label: 'Inspect Site CI/CD & Observability Pipeline', group: 'Systems', run: function () { openDrawer('site-ci'); } },
 				{ label: 'Send Email (kennedykinyanjui@outlook.com)', group: 'Action', run: function () { window.location.href = 'mailto:kennedykinyanjui@outlook.com?subject=Getting%20in%20touch'; } },
 				{ label: 'Chat on WhatsApp (+254 727 998 887)', group: 'Action', run: function () { window.open('https://wa.me/254727998887', '_blank', 'noopener'); } },
 				{ label: 'Copy Email (kennedykinyanjui@outlook.com)', group: 'Action', run: function () { copyText('kennedykinyanjui@outlook.com'); } },
@@ -1157,6 +1198,23 @@
 					});
 				});
 			});
+
+			// Real client-side page load telemetry in footer
+			var latencyEl = document.getElementById('page-latency');
+			if (latencyEl && 'performance' in window) {
+				var showLatency = function () {
+					var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+					var ms = nav && nav.domContentLoadedEventEnd > 0
+						? Math.round(nav.domContentLoadedEventEnd)
+						: Math.round(performance.now());
+					latencyEl.textContent = ms + 'ms load';
+				};
+				if (document.readyState === 'complete') {
+					showLatency();
+				} else {
+					window.addEventListener('load', showLatency, { once: true });
+				}
+			}
 
 			// Live Nairobi (EAT) local clock
 			var clockEl = document.getElementById('nairobi-clock');

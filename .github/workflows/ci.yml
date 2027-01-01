@@ -1,0 +1,43 @@
+name: Site CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate HTML, Assets & Links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required site assets
+        run: |
+          for f in index.html 404.html css/style.css favicon.svg og.jpg robots.txt sitemap.xml Kennedy_Kinyanjui_Resume_2027.pdf; do
+            test -s "$f" || { echo "Missing or empty asset: $f"; exit 1; }
+          done
+          echo "All required site assets verified."
+
+      - name: Validate HTML structure
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          for path in ("index.html", "404.html"):
+              p = HTMLParser()
+              with open(path, encoding="utf-8") as fh:
+                  p.feed(fh.read())
+              print(f"Parsed cleanly: {path}")
+          PY
+
+      - name: Check internal and external links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose --no-progress --exclude "linkedin.com" --exclude "wa.me" --exclude "mailto:" --exclude "tel:" index.html 404.html
+          fail: true
