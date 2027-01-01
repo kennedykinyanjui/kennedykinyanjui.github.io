@@ -5,32 +5,32 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
-	<title>Kennedy Kinyanjui — Platform Engineer | DevSecOps, SRE, Cloud Infrastructure</title>
+	<title>Kennedy Kinyanjui — Cloud, DevSecOps &amp; SRE Leader</title>
 	<meta name="description"
-		content="Kennedy Kinyanjui is a platform engineer in Nairobi, Kenya, leading DevSecOps, SRE and cloud infrastructure for regulated banking workloads on AWS and Azure.">
+		content="Kennedy Kinyanjui is a Cloud, DevSecOps and SRE leader in Nairobi, Kenya, with 10+ years of experience building and running enterprise platforms across AWS, Azure and on-premises Kubernetes.">
 	<meta name="author" content="Kennedy Kinyanjui">
 	<link rel="canonical" href="https://kennedykinyanjui.github.io/">
 
 	<link rel="icon" href="favicon.svg" type="image/svg+xml">
-	<meta name="theme-color" content="#0b0d10">
-	<meta name="color-scheme" content="dark">
+	<meta name="theme-color" content="#07090d">
+	<meta name="color-scheme" content="dark light">
 
 	<meta property="og:type" content="profile">
 	<meta property="og:site_name" content="Kennedy Kinyanjui">
-	<meta property="og:title" content="Kennedy Kinyanjui — Platform Engineer">
+	<meta property="og:title" content="Kennedy Kinyanjui — Cloud, DevSecOps &amp; SRE Leader">
 	<meta property="og:description"
-		content="Platform engineer in Nairobi, Kenya, leading DevSecOps, SRE and cloud infrastructure for regulated banking workloads on AWS and Azure.">
+		content="Cloud, DevSecOps and SRE leader in Nairobi, Kenya, with 10+ years of experience building and running enterprise platforms across AWS, Azure and on-premises Kubernetes.">
 	<meta property="og:url" content="https://kennedykinyanjui.github.io/">
 	<meta property="og:image" content="https://kennedykinyanjui.github.io/og.jpg">
 	<meta property="og:image:type" content="image/jpeg">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
-	<meta property="og:image:alt" content="Kennedy Kinyanjui, Platform Engineer, Nairobi, Kenya">
+	<meta property="og:image:alt" content="Kennedy Kinyanjui, Cloud, DevSecOps and SRE Leader, Nairobi, Kenya">
 
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="Kennedy Kinyanjui — Platform Engineer">
+	<meta name="twitter:title" content="Kennedy Kinyanjui — Cloud, DevSecOps &amp; SRE Leader">
 	<meta name="twitter:description"
-		content="Platform engineer in Nairobi, Kenya, leading DevSecOps, SRE and cloud infrastructure for regulated banking workloads on AWS and Azure.">
+		content="Cloud, DevSecOps and SRE leader in Nairobi, Kenya, with 10+ years of experience building and running enterprise platforms across AWS, Azure and on-premises Kubernetes.">
 	<meta name="twitter:image" content="https://kennedykinyanjui.github.io/og.jpg">
 
 	<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,15 +39,29 @@
 		href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 	<link rel="stylesheet" href="css/style.css">
 
+	<script>
+		(function () {
+			document.documentElement.classList.add('js');
+			try {
+				var t = localStorage.getItem('kk-theme');
+				if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+			} catch (e) {}
+		}());
+	</script>
+
 	<script type="application/ld+json">
 	{
 		"@context": "https://schema.org",
 		"@type": "Person",
 		"name": "Kennedy Kinyanjui",
-		"jobTitle": "Platform Engineer",
+		"jobTitle": "Cloud, DevSecOps & SRE Leader",
 		"email": "mailto:kennedykinyanjui@outlook.com",
 		"telephone": "+254727998887",
 		"url": "https://kennedykinyanjui.github.io/",
+		"sameAs": [
+			"https://www.linkedin.com/in/kennedykinyanjui/",
+			"https://github.com/kennedykinyanjui"
+		],
 		"address": {
 			"@type": "PostalAddress",
 			"addressLocality": "Nairobi",
@@ -59,6 +73,7 @@
 			"Site Reliability Engineering",
 			"Kubernetes",
 			"Terraform",
+			"FinOps",
 			"Amazon Web Services",
 			"Microsoft Azure"
 		]
@@ -68,232 +83,683 @@
 
 <body>
 
+	<div class="scroll-progress" aria-hidden="true"></div>
 	<a class="skip-link" href="#main">Skip to content</a>
 
 	<nav class="nav" aria-label="Section navigation">
 		<div class="nav__inner">
-			<a class="nav__mark" href="#top"><span aria-hidden="true">KK</span><span class="sr-only">Kennedy Kinyanjui — back to top</span></a>
+			<a class="nav__mark" href="#top"><span class="nav__mark-badge" aria-hidden="true">KK</span><span class="sr-only">Kennedy Kinyanjui — back to top</span></a>
 			<ul class="nav__links">
 				<li><a href="#about">About</a></li>
+				<li><a href="#systems">Systems</a></li>
 				<li><a href="#experience">Experience</a></li>
 				<li><a href="#competencies">Competencies</a></li>
+				<li><a href="#education">Education</a></li>
 				<li><a href="#contact">Contact</a></li>
 			</ul>
+			<div class="nav__tools">
+				<button class="cmd-trigger" type="button" id="open-cmd" aria-label="Open command palette">
+					<span>Command</span>
+					<kbd>⌘K</kbd>
+				</button>
+				<button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+					<svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+					<svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+				</button>
+			</div>
 		</div>
 	</nav>
 
 	<header class="hero" id="top">
-		<div class="shell">
-			<p class="hero__eyebrow">Nairobi, Kenya</p>
-			<h1 class="hero__name">Kennedy Kinyanjui</h1>
-			<p class="hero__role">Platform Engineer</p>
-			<p class="hero__tagline">
-				Platform engineering, DevSecOps and site reliability for regulated banking workloads
-				on AWS and Azure.
-			</p>
-			<ul class="hero__meta">
-				<li><span class="hero__meta-key">Focus</span> Terraform · Kubernetes · CI/CD · Observability</li>
-				<li><span class="hero__meta-key">Experience</span> 10+ years</li>
-			</ul>
-			<div class="hero__actions">
-				<a class="btn btn--primary" href="mailto:kennedykinyanjui@outlook.com">Get in touch</a>
-				<a class="btn" href="#experience">View experience</a>
+		<div class="hero__grid" aria-hidden="true"></div>
+		<div class="hero__glow" aria-hidden="true"></div>
+		<div class="shell hero__layout">
+			<div class="hero__copy">
+				<p class="hero__eyebrow">
+					<span class="status-dot" aria-hidden="true"></span>
+					Nairobi, Kenya · Kenya, Uganda &amp; Tanzania
+				</p>
+				<h1 class="hero__name">Kennedy Kinyanjui</h1>
+				<p class="hero__role">Cloud, DevSecOps &amp; SRE Leader</p>
+				<p class="hero__tagline">
+					Building and running enterprise cloud, DevSecOps and SRE platforms across AWS, Azure
+					and on-premises Kubernetes — leading teams while designing systems, writing software
+					and shipping internal automation.
+				</p>
+
+				<div class="hero__actions">
+					<a class="btn btn--primary" href="#contact">Get in touch</a>
+					<a class="btn" href="#experience">Explore experience</a>
+					<a class="btn btn--ghost" href="Kennedy_Kinyanjui_Resume_2027.pdf" download>Download Resume (PDF)</a>
+				</div>
+			</div>
+
+			<div class="topology glow-card" aria-label="Interactive platform architecture topology">
+				<div class="topology__bar">
+					<div class="topology__dots" aria-hidden="true">
+						<span></span><span></span><span></span>
+					</div>
+					<span class="topology__title">platform-topology.live</span>
+					<span class="topology__status"><span class="status-dot status-dot--sm" aria-hidden="true"></span>Healthy</span>
+				</div>
+
+				<svg class="topology__svg" viewBox="0 0 520 340" role="img" aria-label="Interactive diagram of AWS, Azure, On-Prem Kubernetes, Launchpad, Veridian, and Observability">
+					<defs>
+						<linearGradient id="edgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+							<stop offset="0%" stop-color="#38bdf8" stop-opacity="0.75"/>
+							<stop offset="100%" stop-color="#818cf8" stop-opacity="0.55"/>
+						</linearGradient>
+						<filter id="nodeGlow" x="-30%" y="-30%" width="160%" height="160%">
+							<feGaussianBlur stdDeviation="5" result="blur"/>
+							<feMerge>
+								<feMergeNode in="blur"/>
+								<feMergeNode in="SourceGraphic"/>
+							</feMerge>
+						</filter>
+					</defs>
+
+					<!-- Animated connection paths -->
+					<g class="topo-edges" fill="none" stroke="url(#edgeGrad)" stroke-width="1.5">
+						<path id="e-lp-aws" class="topo-edge" data-from="launchpad" data-to="aws" d="M 160 156 C 160 112, 96 112, 96 76"/>
+						<path id="e-lp-az" class="topo-edge" data-from="launchpad" data-to="azure" d="M 160 156 C 185 118, 260 114, 260 76"/>
+						<path id="e-lp-k8s" class="topo-edge" data-from="launchpad" data-to="k8s" d="M 160 156 C 245 130, 424 120, 424 76"/>
+						<path id="e-ver-lp" class="topo-edge" data-from="veridian" data-to="launchpad" d="M 360 176 L 232 176"/>
+						<path id="e-ver-k8s" class="topo-edge" data-from="veridian" data-to="k8s" d="M 360 156 C 375 118, 424 114, 424 76"/>
+						<path id="e-ver-az" class="topo-edge" data-from="veridian" data-to="azure" d="M 360 156 C 335 118, 260 114, 260 76"/>
+						<path id="e-obs-lp" class="topo-edge" data-from="obs" data-to="launchpad" d="M 260 272 C 215 242, 160 232, 160 198"/>
+						<path id="e-obs-ver" class="topo-edge" data-from="obs" data-to="veridian" d="M 260 272 C 305 242, 360 232, 360 198"/>
+					</g>
+
+					<!-- Live animated signal packets -->
+					<g class="topo-packets" aria-hidden="true">
+						<circle r="3" fill="#38bdf8" filter="url(#nodeGlow)">
+							<animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#e-lp-k8s"/></animateMotion>
+						</circle>
+						<circle r="3" fill="#7dd3fc" filter="url(#nodeGlow)">
+							<animateMotion dur="2.3s" repeatCount="indefinite"><mpath href="#e-lp-aws"/></animateMotion>
+						</circle>
+						<circle r="2.8" fill="#818cf8" filter="url(#nodeGlow)">
+							<animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#e-ver-k8s"/></animateMotion>
+						</circle>
+						<circle r="2.6" fill="#38bdf8" filter="url(#nodeGlow)">
+							<animateMotion dur="2.1s" repeatCount="indefinite"><mpath href="#e-ver-lp"/></animateMotion>
+						</circle>
+						<circle r="2.8" fill="#38bdf8" filter="url(#nodeGlow)">
+							<animateMotion dur="3.1s" repeatCount="indefinite"><mpath href="#e-obs-lp"/></animateMotion>
+						</circle>
+						<circle r="2.8" fill="#818cf8" filter="url(#nodeGlow)">
+							<animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#e-obs-ver"/></animateMotion>
+						</circle>
+					</g>
+
+					<!-- Top tier: Cloud & On-Prem -->
+					<g class="topo-node" tabindex="0" data-node="aws" data-info="AWS · Regulated banking cloud infrastructure, Terraform IaC & FinOps governance across East Africa.">
+						<rect x="30" y="28" width="132" height="48" rx="10"/>
+						<text x="96" y="49" class="topo-node__k">CLOUD</text>
+						<text x="96" y="66" class="topo-node__v">AWS</text>
+					</g>
+					<g class="topo-node" tabindex="0" data-node="azure" data-info="Microsoft Azure · Enterprise workloads, Azure DevOps, AKS & Application Insights.">
+						<rect x="194" y="28" width="132" height="48" rx="10"/>
+						<text x="260" y="49" class="topo-node__k">CLOUD</text>
+						<text x="260" y="66" class="topo-node__v">Azure</text>
+					</g>
+					<g class="topo-node topo-node--accent" tabindex="0" data-node="k8s" data-info="On-Premises Kubernetes · Multi-cluster sovereign platform hosting repatriated banking microservices.">
+						<rect x="354" y="28" width="140" height="48" rx="10"/>
+						<text x="424" y="49" class="topo-node__k">SOVEREIGN</text>
+						<text x="424" y="66" class="topo-node__v">On-Prem K8s</text>
+					</g>
+
+					<!-- Middle tier: Internal Automation -->
+					<g class="topo-node topo-node--accent" tabindex="0" data-node="launchpad" data-info="Launchpad (Python) · Self-service developer platform automating end-to-end secure releases.">
+						<rect x="86" y="152" width="148" height="50" rx="10"/>
+						<text x="160" y="173" class="topo-node__k">SELF-SERVICE CI/CD</text>
+						<text x="160" y="191" class="topo-node__v">Launchpad</text>
+					</g>
+					<g class="topo-node topo-node--indigo" tabindex="0" data-node="veridian" data-info="Veridian (Python) · Automated security verification, vulnerability checks & anomaly flagging.">
+						<rect x="286" y="152" width="148" height="50" rx="10"/>
+						<text x="360" y="173" class="topo-node__k">DEVSECOPS ENGINE</text>
+						<text x="360" y="191" class="topo-node__v">Veridian</text>
+					</g>
+
+					<!-- Bottom tier: Reliability & Observability -->
+					<g class="topo-node" tabindex="0" data-node="obs" data-info="SRE & Observability · SLIs, SLOs, SLAs, quarterly DR drills, Prometheus, Grafana & Dynatrace.">
+						<rect x="130" y="270" width="260" height="48" rx="10"/>
+						<text x="260" y="290" class="topo-node__k">RELIABILITY &amp; DR</text>
+						<text x="260" y="307" class="topo-node__v">SLOs · Prometheus · Grafana</text>
+					</g>
+				</svg>
+
+				<div class="topology__footer">
+					<span class="topology__prompt" aria-hidden="true">$</span>
+					<p class="topology__caption" id="topo-caption">Hover or tap any node to inspect the platform layer.</p>
+				</div>
 			</div>
 		</div>
 	</header>
 
 	<main id="main">
 
-		<section class="section" id="about" aria-labelledby="about-heading">
+		<section class="section reveal" id="about" aria-labelledby="about-heading">
 			<div class="shell shell--split">
 				<h2 class="section__heading" id="about-heading">About</h2>
 				<div class="section__body prose">
-					<p>DevOps, Site Reliability Engineering, and Platform Engineering leader with 10+ years of
-						experience designing, automating, and operating enterprise cloud infrastructure across AWS
-						and Azure, including highly regulated financial-services environments.</p>
-					<p>Deep expertise in Terraform-based Infrastructure as Code, secure CI/CD pipelines, Kubernetes
-						platforms, cloud governance, observability, and reliability engineering.</p>
-					<p>Experienced leading engineering teams, collaborating with cybersecurity and application teams,
-						and improving the availability, scalability, consistency, and security of mission-critical
-						banking and distributed systems.</p>
+					<p class="prose__lead">Cloud, DevSecOps and SRE leader with 10+ years of experience building and
+						running enterprise platforms. Alongside leading engineering teams, I design systems, write
+						software and build internal automation tools.</p>
+					<p>At Diamond Trust Bank, I lead 10 direct reports responsible for Cloud Infrastructure, DevSecOps
+						and Site Reliability Engineering (SRE) across Kenya, Uganda and Tanzania.</p>
+					<p>In Kenya, my team moved development and testing workloads from the public cloud to on-premises
+						Kubernetes, saving KES 24 million annually. We also standardized secure delivery pipelines,
+						cutting deployment times from as much as a day to 5–6 minutes, including in production.</p>
+
+					<div class="principles" aria-label="Engineering and leadership principles">
+						<article class="principle-card glow-card">
+							<span class="principle-card__num">01</span>
+							<h3 class="principle-card__title">Self-Service Over Gatekeeping</h3>
+							<p>Build internal platforms like Launchpad so developers ship safely in minutes without
+								waiting on manual DevSecOps tickets.</p>
+						</article>
+						<article class="principle-card glow-card">
+							<span class="principle-card__num">02</span>
+							<h3 class="principle-card__title">FinOps &amp; Sovereignty by Design</h3>
+							<p>Place workloads deliberately across AWS, Azure and on-premises Kubernetes for cost
+								discipline, compliance and resilience.</p>
+						</article>
+						<article class="principle-card glow-card">
+							<span class="principle-card__num">03</span>
+							<h3 class="principle-card__title">Hands-On Leadership</h3>
+							<p>Lead and mentor high-trust teams while staying close to the architecture, writing
+								automation in Python and testing DR drills firsthand.</p>
+						</article>
+					</div>
 				</div>
 			</div>
 		</section>
 
-		<section class="section" id="experience" aria-labelledby="experience-heading">
+		<section class="section reveal" id="systems" aria-labelledby="systems-heading">
+			<div class="shell shell--split">
+				<h2 class="section__heading" id="systems-heading">Systems Built</h2>
+				<div class="section__body">
+					<div class="systems">
+						<article class="system-card glow-card" data-drawer="launchpad">
+							<div class="system-card__top">
+								<span class="system-card__eyebrow">Internal Developer Platform</span>
+								<span class="pill">Python</span>
+							</div>
+							<h3 class="system-card__title">Launchpad</h3>
+							<p class="system-card__desc">End-to-end self-service deployment platform personally
+								designed and built to let developers ship banking applications without DevSecOps
+								intervention — backed by standardized security gates and approvals.</p>
+							<div class="system-card__footer">
+								<ul class="tag-list">
+									<li>Self-Service CI/CD</li>
+									<li>Kubernetes</li>
+									<li>Argo CD / Tekton</li>
+								</ul>
+								<button class="inspect-btn" type="button" data-open-drawer="launchpad">Inspect flow <span aria-hidden="true">→</span></button>
+							</div>
+						</article>
+
+						<article class="system-card glow-card" data-drawer="veridian">
+							<div class="system-card__top">
+								<span class="system-card__eyebrow">Security Automation</span>
+								<span class="pill">Python</span>
+							</div>
+							<h3 class="system-card__title">Veridian</h3>
+							<p class="system-card__desc">Automated security inspection and anomaly-detection tooling
+								personally designed and built to continuously verify cloud and on-premises controls,
+								flag drift and support audit readiness.</p>
+							<div class="system-card__footer">
+								<ul class="tag-list">
+									<li>Automated Checks</li>
+									<li>Anomaly Detection</li>
+									<li>Compliance</li>
+								</ul>
+								<button class="inspect-btn" type="button" data-open-drawer="veridian">Inspect flow <span aria-hidden="true">→</span></button>
+							</div>
+						</article>
+
+						<article class="system-card system-card--wide glow-card" data-drawer="repatriation">
+							<div class="system-card__top">
+								<span class="system-card__eyebrow">Sovereign Infrastructure</span>
+								<span class="pill">Multi-Cluster K8s</span>
+							</div>
+							<h3 class="system-card__title">On-Premises Kubernetes &amp; Cloud Repatriation</h3>
+							<p class="system-card__desc">Open-source, multi-cluster Kubernetes platform engineered for
+								data sovereignty across banking workloads. Migrated 70+ development microservices, 60+
+								UAT microservices and ~15 front-end apps per environment from public cloud, delivering
+								KES 24 million in annual savings.</p>
+							<div class="system-card__footer">
+								<ul class="tag-list">
+									<li>Data Sovereignty</li>
+									<li>FinOps</li>
+									<li>DevSecOps Tooling</li>
+									<li>Terraform</li>
+								</ul>
+								<button class="inspect-btn" type="button" data-open-drawer="repatriation">Inspect architecture <span aria-hidden="true">→</span></button>
+							</div>
+						</article>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="section reveal" id="experience" aria-labelledby="experience-heading">
 			<div class="shell shell--split">
 				<h2 class="section__heading" id="experience-heading">Experience</h2>
 				<div class="section__body">
+					<div class="exp-filter" role="tablist" aria-label="Filter experience by focus area">
+						<button class="filter-pill is-active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+						<button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="leadership">Leadership &amp; FinOps</button>
+						<button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="cloud">Cloud &amp; Kubernetes</button>
+						<button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="devsecops">DevSecOps &amp; SRE</button>
+					</div>
+
 					<ol class="roles">
 
-						<li class="role">
-							<p class="role__dates"><time datetime="2024-05">May 2024</time> — Present</p>
-							<div class="role__detail">
+						<li class="role role--current reveal">
+							<div class="role__marker" aria-hidden="true"></div>
+							<article class="role-card glow-card">
+								<div class="role__meta">
+									<p class="role__dates"><time datetime="2024-05">May 2024</time> — Present</p>
+									<span class="role__badge">Current</span>
+								</div>
 								<h3 class="role__org">Diamond Trust Bank</h3>
-								<p class="role__title">Platforms &amp; DevSecOps Engineering Manager</p>
+								<p class="role__title">Head, Cloud, DevSecOps and SRE</p>
 								<ul class="role__points">
-									<li>Lead the architecture and operation of enterprise cloud-native infrastructure
-										across AWS and Azure for regulated banking workloads.</li>
-									<li>Implement Terraform-based Infrastructure as Code to automate provisioning,
-										standardize environments, and improve lifecycle management.</li>
-									<li>Build and govern secure CI/CD pipelines for automated deployment of banking
-										applications and APIs.</li>
-									<li>Design and operate Kubernetes platforms supporting scalable microservices and
-										distributed application workloads.</li>
-									<li>Partner with cybersecurity teams on IAM, compliance, platform governance, and
-										secure cloud architecture.</li>
-									<li>Define SLOs and SLIs and build observability capabilities using Prometheus,
-										Grafana, and Application Insights for mission-critical services.</li>
-									<li>Lead DevOps engineers and coordinate cross-functional delivery across
-										infrastructure, application, and security teams.</li>
-									<li>Independently designed and deployed a multi-cluster, open-source Kubernetes
-										platform on on-premises servers, establishing the infrastructure to host
-										enterprise applications.</li>
-									<li>Independently deployed DevSecOps tools and applications across the on-premises
-										Kubernetes environment, enabling secure, automated application delivery.</li>
+									<li data-tags="leadership">I lead 10 direct reports, handle recruitment and performance appraisals, mentor
+										engineers and oversee career development and succession planning.</li>
+									<li data-tags="leadership cloud">Oversee all cloud and on-premises environments across Kenya, Uganda and
+										Tanzania. Lead workload placement decisions across AWS, Azure and the bank’s
+										data centres following discussions with the Architecture Review Board.</li>
+									<li data-tags="leadership cloud">Own the cloud budget and lead FinOps, including forecasting, monthly spending
+										reviews and cost optimization. Manage cloud providers, technology vendors and
+										implementation partners, overseeing contract negotiations, licensing and
+										service reviews.</li>
+									<li data-tags="leadership cloud">Lead cloud repatriation in Kenya, moving workloads from the public cloud to
+										on-premises Kubernetes. Migrated 70+ microservices in development, 60+ in UAT
+										and approximately 15 front-end applications in each environment, saving KES 24
+										million annually.</li>
+									<li data-tags="cloud devsecops">Designed and deployed the open-source, multi-cluster Kubernetes platform to
+										support data sovereignty requirements and integrated DevSecOps tools to
+										automate secure releases.</li>
+									<li data-tags="devsecops">Standardized CI/CD pipelines for banking applications and APIs, with automated
+										security scans, vulnerability management and deployment approvals. Deployment
+										times fell from up to a day to 5–6 minutes across all environments, including
+										production.</li>
+									<li data-tags="devsecops">Personally designed and built Launchpad and Veridian, primarily in Python.
+										Launchpad lets developers deploy applications end to end without DevSecOps
+										intervention; Veridian automates security checks and flags anomalies.</li>
+									<li data-tags="leadership devsecops">Maintain audit readiness and lead remediation of audit exceptions across the
+										environments I manage. Partner with cybersecurity teams to define cloud access
+										controls and meet compliance requirements.</li>
+									<li data-tags="devsecops">Led proactive monitoring of critical banking services, improving uptime,
+										reducing incidents and shortening detection and recovery times. Tracked service
+										level indicators (SLIs) to verify that services consistently met service level
+										objectives (SLOs) and service level agreement (SLA) commitments.</li>
+									<li data-tags="leadership devsecops">Oversee disaster recovery and business continuity for environments under my
+										management. Conduct quarterly recovery drills to verify that systems meet
+										agreed recovery time objectives (RTOs) and recovery point objectives (RPOs).</li>
+									<li data-tags="cloud">Standardize infrastructure provisioning and lifecycle management across
+										environments with Terraform.</li>
+									<li data-tags="cloud">Design and operate Kubernetes clusters for microservices and distributed
+										applications.</li>
 								</ul>
-							</div>
+								<ul class="tag-list role__tags">
+									<li>AWS</li>
+									<li>Azure</li>
+									<li>On-Prem K8s</li>
+									<li>Terraform</li>
+									<li>FinOps</li>
+									<li>Python</li>
+								</ul>
+							</article>
 						</li>
 
-						<li class="role">
-							<p class="role__dates"><time datetime="2023-02">Feb 2023</time> — <time datetime="2024-04">Apr 2024</time></p>
-							<div class="role__detail">
+						<li class="role reveal">
+							<div class="role__marker" aria-hidden="true"></div>
+							<article class="role-card glow-card">
+								<div class="role__meta">
+									<p class="role__dates"><time datetime="2023-02">Feb 2023</time> — <time datetime="2024-04">Apr 2024</time></p>
+								</div>
 								<h3 class="role__org">Deimos Cloud</h3>
 								<p class="role__title">Site Reliability Engineering Manager · Principal Architect</p>
 								<ul class="role__points">
-									<li>Architected and managed high-performance Kubernetes platforms for enterprise
-										workloads with emphasis on scalability, reliability, and secure service
-										communication.</li>
-									<li>Implemented Infrastructure as Code automation to improve deployment consistency
-										and repeatability across environments.</li>
-									<li>Built secure CI/CD pipelines using Jenkins, GitHub, GitLab, and Azure DevOps.</li>
-									<li>Established reliability frameworks using SLOs, SLIs, automated monitoring, and
-										observability tooling including Prometheus, Grafana, Dynatrace, and Application
-										Insights.</li>
+									<li data-tags="leadership">Led a team of around seven SRE and DevOps engineers, handling three to four
+										client projects at a time across Africa and internationally.</li>
+									<li data-tags="leadership">Handled technical presales, preparing proposals, cost estimates and
+										architecture presentations to agree project scope and deliverables with
+										clients.</li>
+									<li data-tags="leadership">Met with clients to understand their technical problems and business
+										requirements.</li>
+									<li data-tags="cloud devsecops">Designed and built cloud, DevOps and SRE solutions to help clients lower costs,
+										improve reliability and security, and simplify operations.</li>
+									<li data-tags="cloud devsecops">Automated infrastructure provisioning and built secure Kubernetes platforms and
+										CI/CD pipelines using Jenkins, GitHub, GitLab and Azure DevOps.</li>
+									<li data-tags="devsecops">Established reliability practices using SLOs, SLIs and automated monitoring.</li>
+									<li data-tags="leadership devsecops">Reviewed client SLAs and reported engineering performance until each project
+										was completed.</li>
 								</ul>
-							</div>
+								<ul class="tag-list role__tags">
+									<li>Kubernetes</li>
+									<li>Jenkins</li>
+									<li>GitHub</li>
+									<li>GitLab</li>
+									<li>Azure DevOps</li>
+									<li>SLOs / SLIs</li>
+								</ul>
+							</article>
 						</li>
 
-						<li class="role">
-							<p class="role__dates"><time datetime="2020-05">May 2020</time> — <time datetime="2023-12">Dec 2023</time></p>
-							<div class="role__detail">
+						<li class="role reveal">
+							<div class="role__marker" aria-hidden="true"></div>
+							<article class="role-card glow-card">
+								<div class="role__meta">
+									<p class="role__dates"><time datetime="2020-05">May 2020</time> — <time datetime="2022-12">Dec 2022</time></p>
+								</div>
 								<h3 class="role__org">Equity Bank</h3>
 								<p class="role__title">Cloud DevOps Engineer · Site Reliability Engineering Manager</p>
 								<ul class="role__points">
-									<li>Maintained and optimized cloud infrastructure supporting high-volume banking
-										APIs and distributed services.</li>
-									<li>Automated infrastructure provisioning using Infrastructure as Code practices and
-										standardized delivery workflows.</li>
-									<li>Designed CI/CD pipelines enabling secure, repeatable, and reliable application
-										deployments.</li>
-									<li>Managed Kubernetes workloads and optimized microservices clusters for production
-										banking systems.</li>
-									<li>Implemented production monitoring and observability using Prometheus, Grafana,
-										and Dynatrace.</li>
+									<li data-tags="cloud">Helped migrate banking applications and microservices from on-premises
+										infrastructure to the cloud, primarily Microsoft Azure.</li>
+									<li data-tags="leadership devsecops">Moved from Cloud DevOps Engineer to SRE Manager and helped establish a
+										dedicated DevOps and SRE department.</li>
+									<li data-tags="leadership cloud">Worked with architecture and infrastructure teams to decide how and where
+										applications would run in the cloud.</li>
+									<li data-tags="devsecops">Built reusable CI/CD templates for Java applications so developers could deploy
+										independently and release more frequently.</li>
+									<li data-tags="devsecops">Added security scans and vulnerability checks to CI/CD pipelines and addressed
+										vulnerable software dependencies.</li>
+									<li data-tags="cloud">Automated infrastructure provisioning and tuned production Kubernetes clusters
+										running banking APIs and microservices.</li>
+									<li data-tags="devsecops">Defined SLIs, SLOs and SLAs for applications and set up proactive monitoring
+										and alerts using Prometheus, Grafana and Dynatrace.</li>
 								</ul>
-							</div>
-						</li>
-
-						<li class="role">
-							<p class="role__dates"><time datetime="2018-10">Oct 2018</time> — <time datetime="2020-03">Mar 2020</time></p>
-							<div class="role__detail">
-								<h3 class="role__org">SmartBigThings</h3>
-								<p class="role__title">Senior Software &amp; IoT Platform Engineer</p>
-								<ul class="role__points">
-									<li>Designed IoT data platforms using Node.js and .NET and built containerized
-										applications with automated deployment pipelines.</li>
-									<li>Implemented observability using Prometheus, Alertmanager, and Grafana and
-										developed ML experimentation workflows for IoT telemetry data.</li>
+								<ul class="tag-list role__tags">
+									<li>Microsoft Azure</li>
+									<li>Kubernetes</li>
+									<li>Java CI/CD</li>
+									<li>Prometheus</li>
+									<li>Grafana</li>
+									<li>Dynatrace</li>
 								</ul>
-							</div>
-						</li>
-
-						<li class="role">
-							<p class="role__dates"><time datetime="2016-02">Feb 2016</time> — <time datetime="2017-12">Dec 2017</time></p>
-							<div class="role__detail">
-								<h3 class="role__org">M-KOPA Solar</h3>
-								<p class="role__title">DevOps / Cloud Engineer</p>
-								<ul class="role__points">
-									<li>Built distributed data-processing environments using Azure HDInsight (Hadoop)
-										and pipelines ingesting telemetry from connected solar devices.</li>
-									<li>Implemented monitoring using PRTG, Zabbix, ELK Stack, and Datadog and built
-										CI/CD pipelines with Azure DevOps and Octopus Deploy.</li>
-								</ul>
-							</div>
+							</article>
 						</li>
 
 					</ol>
+
+					<div class="earlier-exp reveal" aria-labelledby="earlier-heading">
+						<p class="earlier-exp__heading" id="earlier-heading">Earlier Experience · Feb 2016 — Mar 2020</p>
+						<p class="earlier-exp__sub">Earlier experience between Feb 2016 and Mar 2020 spanning software
+							engineering, cloud infrastructure, DevOps, IoT and enterprise systems delivery. Listed
+							alphabetically in no particular order.</p>
+						<ul class="org-grid">
+							<li class="org-tile glow-card">Andela</li>
+							<li class="org-tile glow-card">Dimension Data</li>
+							<li class="org-tile glow-card">FidyPay</li>
+							<li class="org-tile glow-card">Fintech (DIT)</li>
+							<li class="org-tile glow-card">I&amp;M Bank</li>
+							<li class="org-tile glow-card">M-KOPA Solar</li>
+							<li class="org-tile glow-card">Movapay</li>
+							<li class="org-tile glow-card">Olivine Technology</li>
+							<li class="org-tile glow-card">Palladium</li>
+							<li class="org-tile glow-card">SmartBigThings</li>
+							<li class="org-tile glow-card">Tellistic</li>
+							<li class="org-tile glow-card">Vantage Intellica</li>
+						</ul>
+					</div>
 				</div>
 			</div>
 		</section>
 
-		<section class="section" id="competencies" aria-labelledby="competencies-heading">
+		<section class="section reveal" id="competencies" aria-labelledby="competencies-heading">
 			<div class="shell shell--split">
 				<h2 class="section__heading" id="competencies-heading">Competencies</h2>
 				<div class="section__body">
-					<dl class="competencies">
-						<div class="competency">
-							<dt>Cloud &amp; Infrastructure</dt>
-							<dd>AWS, Microsoft Azure, Google Cloud Platform; enterprise cloud architecture; scalable
-								distributed systems</dd>
-						</div>
-						<div class="competency">
-							<dt>Infrastructure as Code</dt>
-							<dd>Terraform; automated provisioning and lifecycle management; GitOps workflows</dd>
-						</div>
-						<div class="competency">
-							<dt>CI/CD &amp; DevOps</dt>
-							<dd>Azure DevOps, Jenkins, GitHub Actions, GitLab CI; secure automated application and API
-								deployments</dd>
-						</div>
-						<div class="competency">
-							<dt>Containers &amp; Platforms</dt>
-							<dd>Kubernetes, Docker; microservices platforms; cluster architecture and optimization</dd>
-						</div>
-						<div class="competency">
-							<dt>Security &amp; Governance</dt>
-							<dd>IAM, platform governance, compliance collaboration, secure service communication, cloud
-								security controls</dd>
-						</div>
-						<div class="competency">
-							<dt>Reliability &amp; Observability</dt>
-							<dd>SLOs/SLIs, Prometheus, Grafana, ELK Stack, Datadog, Dynatrace, Application Insights</dd>
-						</div>
-						<div class="competency">
-							<dt>Engineering Leadership</dt>
-							<dd>Technical leadership, team guidance, cross-functional delivery, architecture ownership</dd>
-						</div>
-						<div class="competency">
-							<dt>Programming &amp; Automation</dt>
-							<dd>Python, Bash, C#, Java</dd>
-						</div>
-					</dl>
+					<div class="competencies">
+						<article class="competency glow-card">
+							<div class="competency__head">
+								<span class="competency__icon" aria-hidden="true">
+									<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+								</span>
+								<h3 class="competency__title">Cloud &amp; Infrastructure</h3>
+							</div>
+							<p class="competency__sub">Enterprise cloud architecture &amp; scalable distributed systems</p>
+							<ul class="skill-pills">
+								<li>AWS</li>
+								<li>Microsoft Azure</li>
+								<li>Google Cloud Platform</li>
+							</ul>
+						</article>
+
+						<article class="competency glow-card">
+							<div class="competency__head">
+								<span class="competency__icon" aria-hidden="true">
+									<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+								</span>
+								<h3 class="competency__title">Infrastructure as Code</h3>
+							</div>
+							<p class="competency__sub">Automated provisioning, lifecycle management &amp; GitOps</p>
+							<ul class="skill-pills">
+								<li>Terraform</li>
+								<li>GitOps Workflows</li>
+								<li>Lifecycle Automation</li>
+							</ul>
+						</article>
+
+						<article class="competency glow-card">
+							<div class="competency__head">
+								<span class="competency__icon" aria-hidden="true">
+									<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
+								</span>
+								<h3 class="competency__title">CI/CD &amp; DevOps</h3>
+							</div>
+							<p class="competency__sub">Secure automated application and API deployments</p>
+							<ul class="skill-pills">
+								<li>Azure DevOps</li>
+								<li>Tekton</li>
+								<li>GitHub Actions</li>
+								<li>Argo CD</li>
+							</ul>
+						</article>
+
+						<article class="competency glow-card">
+							<div class="competency__head">
+								<span class="competency__icon" aria-hidden="true">
+									<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+								</span>
+								<h3 class="competency__title">Containers &amp; Platforms</h3>
+							</div>
+							<p class="competency__sub">Microservices platforms, cluster architecture &amp; optimization</p>
+							<ul class="skill-pills">
+								<li>Kubernetes</li>
+								<li>Docker</li>
+								<li>Multi-Cluster Ops</li>
+							</ul>
+						</article>
+
+						<article class="competency glow-card">
+							<div class="competency__head">
+								<span class="competency__icon" aria-hidden="true">
+									<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+								</span>
+								<h3 class="competency__title">Security &amp; Governance</h3>
+							</div>
+							<p class="competency__sub">Compliance collaboration &amp; cloud security controls</p>
+							<ul class="skill-pills">
+								<li>IAM</li>
+								<li>Platform Governance</li>
+								<li>Secure Service Comms</li>
+								<li>Audit Readiness</li>
+							</ul>
+						</article>
+
+						<article class="competency glow-card">
+							<div class="competency__head">
+								<span class="competency__icon" aria-hidden="true">
+									<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+								</span>
+								<h3 class="competency__title">Reliability &amp; Observability</h3>
+							</div>
+							<p class="competency__sub">Proactive telemetry, alerting &amp; reliability engineering</p>
+							<ul class="skill-pills">
+								<li>SLOs / SLIs</li>
+								<li>Prometheus</li>
+								<li>Grafana</li>
+								<li>ELK Stack</li>
+								<li>Datadog</li>
+								<li>Dynatrace</li>
+								<li>App Insights</li>
+							</ul>
+						</article>
+
+						<article class="competency glow-card">
+							<div class="competency__head">
+								<span class="competency__icon" aria-hidden="true">
+									<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+								</span>
+								<h3 class="competency__title">Engineering Leadership</h3>
+							</div>
+							<p class="competency__sub">Cross-functional delivery &amp; architecture ownership</p>
+							<ul class="skill-pills">
+								<li>Technical Leadership</li>
+								<li>Team Guidance</li>
+								<li>FinOps</li>
+								<li>Vendor Management</li>
+							</ul>
+						</article>
+
+						<article class="competency glow-card">
+							<div class="competency__head">
+								<span class="competency__icon" aria-hidden="true">
+									<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+								</span>
+								<h3 class="competency__title">Programming &amp; Automation</h3>
+							</div>
+							<p class="competency__sub">Internal platforms, tooling &amp; scripting</p>
+							<ul class="skill-pills">
+								<li>Python</li>
+								<li>Bash</li>
+								<li>C#</li>
+								<li>Java</li>
+							</ul>
+						</article>
+					</div>
 				</div>
 			</div>
 		</section>
 
-		<section class="section section--contact" id="contact" aria-labelledby="contact-heading">
+		<section class="section reveal" id="education" aria-labelledby="education-heading">
+			<div class="shell shell--split">
+				<h2 class="section__heading" id="education-heading">Education</h2>
+				<div class="section__body">
+					<article class="degree-card glow-card">
+						<span class="degree-card__icon" aria-hidden="true">
+							<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+						</span>
+						<div>
+							<p class="degree-card__eyebrow">Academic Degree</p>
+							<h3 class="degree-card__title">Bachelor of Business and Information Technology</h3>
+							<p class="degree-card__org">Jomo Kenyatta University of Agriculture and Technology</p>
+						</div>
+					</article>
+
+					<ul class="cert-grid" aria-label="Professional certifications">
+						<li class="cert-card glow-card">
+							<span class="cert-card__badge" aria-hidden="true">
+								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+							</span>
+							<p class="cert-card__issuer">Microsoft Azure</p>
+							<p class="cert-card__name">Service Fabric for Developers</p>
+						</li>
+						<li class="cert-card glow-card">
+							<span class="cert-card__badge" aria-hidden="true">
+								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+							</span>
+							<p class="cert-card__issuer">Microsoft Azure · DevOps</p>
+							<p class="cert-card__name">DevOps with Visual Studio ALM and Azure</p>
+						</li>
+						<li class="cert-card glow-card">
+							<span class="cert-card__badge" aria-hidden="true">
+								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+							</span>
+							<p class="cert-card__issuer">Cloud &amp; Data</p>
+							<p class="cert-card__name">Advanced Cloud and Business Analytics</p>
+						</li>
+						<li class="cert-card glow-card">
+							<span class="cert-card__badge" aria-hidden="true">
+								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+							</span>
+							<p class="cert-card__issuer">Cloud Architecture</p>
+							<p class="cert-card__name">Certified Professional Cloud Architect</p>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="section section--contact reveal" id="contact" aria-labelledby="contact-heading">
 			<div class="shell shell--split">
 				<h2 class="section__heading" id="contact-heading">Contact</h2>
 				<div class="section__body">
-					<ul class="contact">
-						<li>
-							<span class="contact__key">Email</span>
-							<a href="mailto:kennedykinyanjui@outlook.com">kennedykinyanjui@outlook.com</a>
-						</li>
-						<li>
-							<span class="contact__key">Phone</span>
-							<a href="tel:+254727998887">+254 727 998 887</a>
-						</li>
-						<li>
-							<span class="contact__key">GitHub</span>
-							<a href="https://github.com/kennedykinyanjui" rel="me">github.com/kennedykinyanjui</a>
-						</li>
-						<li>
-							<span class="contact__key">Location</span>
-							<span>Nairobi, Kenya</span>
-						</li>
-					</ul>
+					<div class="open-to glow-card">
+						<p class="open-to__eyebrow">How We Can Work Together</p>
+						<p class="open-to__text">Open to Cloud, DevSecOps &amp; SRE leadership conversations, enterprise
+							architecture advisory, cloud repatriation &amp; FinOps reviews, and technical speaking.</p>
+						<ul class="tag-list">
+							<li>Executive Leadership</li>
+							<li>Architecture Advisory</li>
+							<li>Cloud Repatriation &amp; FinOps</li>
+							<li>Technical Speaking</li>
+						</ul>
+					</div>
+
+					<div class="contact-bento">
+						<div class="contact-card glow-card">
+							<div class="contact-card__top">
+								<span class="contact-card__key">Email</span>
+								<button class="copy-btn" type="button" data-copy="kennedykinyanjui@outlook.com" aria-label="Copy email address">Copy</button>
+							</div>
+							<a class="contact-card__link" href="mailto:kennedykinyanjui@outlook.com?subject=Getting%20in%20touch">kennedykinyanjui@outlook.com</a>
+							<p class="contact-card__note">Click to send an email · leadership &amp; architecture inquiries</p>
+						</div>
+
+						<a class="contact-card contact-card--interactive glow-card" href="https://wa.me/254727998887" target="_blank" rel="noopener">
+							<div class="contact-card__top">
+								<span class="contact-card__key">Phone · WhatsApp</span>
+								<span class="contact-card__arrow" aria-hidden="true">↗</span>
+							</div>
+							<span class="contact-card__link">+254 727 998 887</span>
+							<p class="contact-card__note">Chat on WhatsApp · Nairobi, Kenya</p>
+						</a>
+
+						<a class="contact-card contact-card--interactive glow-card" href="https://www.linkedin.com/in/kennedykinyanjui/" target="_blank" rel="me noopener">
+							<div class="contact-card__top">
+								<span class="contact-card__key">LinkedIn</span>
+								<span class="contact-card__arrow" aria-hidden="true">↗</span>
+							</div>
+							<span class="contact-card__link">linkedin.com/in/kennedykinyanjui</span>
+							<p class="contact-card__note">Connect, endorsements &amp; leadership updates</p>
+						</a>
+
+						<a class="contact-card contact-card--interactive glow-card" href="https://github.com/kennedykinyanjui" target="_blank" rel="me noopener">
+							<div class="contact-card__top">
+								<span class="contact-card__key">GitHub</span>
+								<span class="contact-card__arrow" aria-hidden="true">↗</span>
+							</div>
+							<span class="contact-card__link">github.com/kennedykinyanjui</span>
+							<p class="contact-card__note">Code, infrastructure &amp; open-source work</p>
+						</a>
+
+						<div class="contact-card contact-card--wide glow-card">
+							<div class="contact-card__top">
+								<span class="contact-card__key">Local Time · Nairobi</span>
+								<span class="contact-card__tz"><span class="status-dot status-dot--sm" aria-hidden="true"></span>EAT (UTC+3)</span>
+							</div>
+							<p class="contact-card__clock" id="nairobi-clock">--:-- EAT</p>
+							<p class="contact-card__note">Operating across Kenya, Uganda &amp; Tanzania</p>
+						</div>
+					</div>
 				</div>
 			</div>
 		</section>
@@ -301,41 +767,435 @@
 	</main>
 
 	<footer class="footer">
-		<div class="shell">
-			<p>© <span id="year">2026</span> Kennedy Kinyanjui</p>
+		<div class="shell footer__inner">
+			<p>© <span id="year">2027</span> Kennedy Kinyanjui</p>
+			<p class="footer__meta">Press <kbd>⌘K</kbd> for quick commands · Zero frameworks</p>
 		</div>
 	</footer>
+
+	<!-- Command Palette Modal -->
+	<div class="modal" id="cmd-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cmd-label">
+		<div class="modal__backdrop" data-close-modal></div>
+		<div class="cmd">
+			<div class="cmd__header">
+				<span class="cmd__prompt" aria-hidden="true">&gt;</span>
+				<label class="sr-only" id="cmd-label" for="cmd-input">Type a command or search sections</label>
+				<input class="cmd__input" id="cmd-input" type="text" placeholder="Jump to section, inspect system, or run action..." autocomplete="off">
+				<button class="cmd__esc" type="button" data-close-modal>ESC</button>
+			</div>
+			<ul class="cmd__list" id="cmd-list" role="listbox"></ul>
+		</div>
+	</div>
+
+	<!-- Architecture Deep-Dive Drawer -->
+	<div class="drawer" id="arch-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+		<div class="drawer__backdrop" data-close-drawer></div>
+		<aside class="drawer__panel">
+			<div class="drawer__header">
+				<div>
+					<p class="drawer__eyebrow" id="drawer-eyebrow"></p>
+					<h3 class="drawer__title" id="drawer-title"></h3>
+				</div>
+				<button class="drawer__close" type="button" data-close-drawer aria-label="Close architecture view">✕</button>
+			</div>
+			<div class="drawer__body" id="drawer-body"></div>
+		</aside>
+	</div>
 
 	<script>
 		(function () {
 			'use strict';
 
+			var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 			document.getElementById('year').textContent = new Date().getFullYear();
 
-			// Mark the nav link for whichever section is currently in view.
+			// Theme toggle
+			var themeBtn = document.getElementById('theme-toggle');
+			var toggleTheme = function () {
+				var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+				if (isLight) {
+					document.documentElement.removeAttribute('data-theme');
+					try { localStorage.setItem('kk-theme', 'dark'); } catch (e) {}
+				} else {
+					document.documentElement.setAttribute('data-theme', 'light');
+					try { localStorage.setItem('kk-theme', 'light'); } catch (e) {}
+				}
+			};
+			if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+
+			// Print / Save CV button
+			var printBtn = document.getElementById('print-cv');
+			if (printBtn) {
+				printBtn.addEventListener('click', function () { window.print(); });
+			}
+
+			// Copy email helper
+			var copyText = function (text, feedbackEl) {
+				if (!navigator.clipboard) return;
+				navigator.clipboard.writeText(text).then(function () {
+					if (!feedbackEl) return;
+					var prev = feedbackEl.textContent;
+					feedbackEl.textContent = 'Copied';
+					feedbackEl.classList.add('is-copied');
+					setTimeout(function () {
+						feedbackEl.textContent = prev;
+						feedbackEl.classList.remove('is-copied');
+					}, 1800);
+				});
+			};
+
+			document.querySelectorAll('[data-copy]').forEach(function (btn) {
+				btn.addEventListener('click', function () {
+					copyText(btn.getAttribute('data-copy'), btn);
+				});
+			});
+
+			// Top scroll progress bar
+			var progress = document.querySelector('.scroll-progress');
+			if (progress) {
+				var updateProgress = function () {
+					var max = document.documentElement.scrollHeight - window.innerHeight;
+					var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+					progress.style.transform = 'scaleX(' + ratio + ')';
+				};
+				window.addEventListener('scroll', updateProgress, { passive: true });
+				updateProgress();
+			}
+
+			// Pointer spotlight on hero and cards
+			if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+				var hero = document.querySelector('.hero');
+				if (hero) {
+					hero.addEventListener('pointermove', function (e) {
+						var r = hero.getBoundingClientRect();
+						hero.style.setProperty('--hx', (e.clientX - r.left) + 'px');
+						hero.style.setProperty('--hy', (e.clientY - r.top) + 'px');
+					});
+				}
+				document.querySelectorAll('.glow-card').forEach(function (card) {
+					card.addEventListener('pointermove', function (e) {
+						var r = card.getBoundingClientRect();
+						card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+						card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+					});
+				});
+			}
+
+			// Interactive Hero Topology hover/focus/click
+			var topoCaption = document.getElementById('topo-caption');
+			var topoNodes = document.querySelectorAll('.topo-node');
+			var topoEdges = document.querySelectorAll('.topo-edge');
+			var setActiveNode = function (nodeEl) {
+				var id = nodeEl ? nodeEl.getAttribute('data-node') : null;
+				topoNodes.forEach(function (n) {
+					n.classList.toggle('is-active', n === nodeEl);
+				});
+				topoEdges.forEach(function (edge) {
+					var match = id && (edge.getAttribute('data-from') === id || edge.getAttribute('data-to') === id);
+					edge.classList.toggle('is-highlighted', Boolean(match));
+				});
+				if (topoCaption) {
+					topoCaption.textContent = nodeEl
+						? nodeEl.getAttribute('data-info')
+						: 'Hover or tap any node to inspect the platform layer.';
+				}
+			};
+			topoNodes.forEach(function (node) {
+				node.addEventListener('mouseenter', function () { setActiveNode(node); });
+				node.addEventListener('focus', function () { setActiveNode(node); });
+				node.addEventListener('click', function () { setActiveNode(node); });
+			});
+			var topoWrap = document.querySelector('.topology');
+			if (topoWrap) {
+				topoWrap.addEventListener('mouseleave', function () { setActiveNode(null); });
+			}
+
+			// Architecture Deep-Dive Drawer
+			var drawer = document.getElementById('arch-drawer');
+			var drawerEyebrow = document.getElementById('drawer-eyebrow');
+			var drawerTitle = document.getElementById('drawer-title');
+			var drawerBody = document.getElementById('drawer-body');
+
+			var drawerData = {
+				launchpad: {
+					eyebrow: 'Internal Developer Platform · Python',
+					title: 'Launchpad Deployment Flow',
+					steps: [
+						{ stage: '01 · Developer Push', detail: 'Developer commits application or banking API change without filing a DevSecOps ticket.' },
+						{ stage: '02 · Standardized Build & Security Gates', detail: 'Automated vulnerability scans, policy checks and deployment approvals run in CI/CD.' },
+						{ stage: '03 · Zero-Touch Release', detail: 'Artifacts deploy end-to-end across dev, UAT and production Kubernetes clusters in 5–6 minutes.' }
+					],
+					summary: 'Personally designed and built primarily in Python to eliminate manual handoffs, standardize regulated release governance and cut deployment lead times from up to a full day to 5–6 minutes.'
+				},
+				veridian: {
+					eyebrow: 'Security Automation · Python',
+					title: 'Veridian Inspection Pipeline',
+					steps: [
+						{ stage: '01 · Continuous Discovery', detail: 'Inspects cloud (AWS, Azure) and on-premises Kubernetes environments for configuration drift.' },
+						{ stage: '02 · Automated Security Checks', detail: 'Validates IAM controls, vulnerability posture and compliance guardrails automatically.' },
+						{ stage: '03 · Anomaly Flagging & Audit Readiness', detail: 'Flags anomalies early so engineering and cybersecurity teams remediate exceptions ahead of audits.' }
+					],
+					summary: 'Personally designed and built primarily in Python to automate security verification across hybrid banking environments and maintain continuous audit readiness.'
+				},
+				repatriation: {
+					eyebrow: 'Sovereign Infrastructure · Multi-Cluster Kubernetes',
+					title: 'Cloud Repatriation Architecture',
+					steps: [
+						{ stage: '01 · Workload Placement Governance', detail: 'Assessed workloads with the Architecture Review Board across AWS, Azure and local data centres.' },
+						{ stage: '02 · Open-Source Multi-Cluster K8s', detail: 'Designed and deployed an on-premises multi-cluster Kubernetes platform integrated with DevSecOps tooling.' },
+						{ stage: '03 · Controlled Migration & FinOps', detail: 'Repatriated 70+ dev microservices, 60+ UAT microservices and ~15 front-end apps per environment, saving KES 24M annually.' }
+					],
+					summary: 'Built to satisfy data sovereignty requirements in Kenya while lowering recurring public-cloud spend through disciplined FinOps and standardized Terraform + Kubernetes operations.'
+				}
+			};
+
+			var openDrawer = function (key) {
+				var item = drawerData[key];
+				if (!item || !drawer) return;
+				drawerEyebrow.textContent = item.eyebrow;
+				drawerTitle.textContent = item.title;
+				var html = '<p class="drawer__lead">' + item.summary + '</p><ol class="flow-steps">';
+				item.steps.forEach(function (s) {
+					html += '<li class="flow-step"><span class="flow-step__stage">' + s.stage + '</span><p>' + s.detail + '</p></li>';
+				});
+				html += '</ol>';
+				drawerBody.innerHTML = html;
+				drawer.hidden = false;
+				document.body.style.overflow = 'hidden';
+				var closeBtn = drawer.querySelector('.drawer__close');
+				if (closeBtn) closeBtn.focus();
+			};
+
+			var closeDrawer = function () {
+				if (!drawer || drawer.hidden) return;
+				drawer.hidden = true;
+				document.body.style.overflow = '';
+			};
+
+			document.querySelectorAll('[data-open-drawer]').forEach(function (btn) {
+				btn.addEventListener('click', function () {
+					openDrawer(btn.getAttribute('data-open-drawer'));
+				});
+			});
+			document.querySelectorAll('[data-close-drawer]').forEach(function (el) {
+				el.addEventListener('click', closeDrawer);
+			});
+
+			// Command Palette (Cmd+K / Ctrl+K)
+			var cmdModal = document.getElementById('cmd-modal');
+			var cmdInput = document.getElementById('cmd-input');
+			var cmdList = document.getElementById('cmd-list');
+			var openCmdBtn = document.getElementById('open-cmd');
+			var activeIdx = 0;
+
+			var commands = [
+				{ label: 'Go to About', group: 'Navigate', run: function () { location.hash = '#about'; } },
+				{ label: 'Go to Systems Built', group: 'Navigate', run: function () { location.hash = '#systems'; } },
+				{ label: 'Go to Experience', group: 'Navigate', run: function () { location.hash = '#experience'; } },
+				{ label: 'Go to Competencies', group: 'Navigate', run: function () { location.hash = '#competencies'; } },
+				{ label: 'Go to Education & Certifications', group: 'Navigate', run: function () { location.hash = '#education'; } },
+				{ label: 'Go to Contact', group: 'Navigate', run: function () { location.hash = '#contact'; } },
+				{ label: 'Inspect Launchpad Architecture', group: 'Systems', run: function () { openDrawer('launchpad'); } },
+				{ label: 'Inspect Veridian Security Pipeline', group: 'Systems', run: function () { openDrawer('veridian'); } },
+				{ label: 'Inspect On-Premises Kubernetes Platform', group: 'Systems', run: function () { openDrawer('repatriation'); } },
+				{ label: 'Send Email (kennedykinyanjui@outlook.com)', group: 'Action', run: function () { window.location.href = 'mailto:kennedykinyanjui@outlook.com?subject=Getting%20in%20touch'; } },
+				{ label: 'Chat on WhatsApp (+254 727 998 887)', group: 'Action', run: function () { window.open('https://wa.me/254727998887', '_blank', 'noopener'); } },
+				{ label: 'Copy Email (kennedykinyanjui@outlook.com)', group: 'Action', run: function () { copyText('kennedykinyanjui@outlook.com'); } },
+				{ label: 'Download Resume (PDF)', group: 'Action', run: function () { var a = document.createElement('a'); a.href = 'Kennedy_Kinyanjui_Resume_2027.pdf'; a.download = 'Kennedy_Kinyanjui_Resume_2027.pdf'; a.click(); } },
+				{ label: 'Toggle Light / Dark Theme', group: 'Action', run: function () { toggleTheme(); } },
+				{ label: 'Print Page as CV', group: 'Action', run: function () { setTimeout(function () { window.print(); }, 100); } },
+				{ label: 'Open LinkedIn Profile', group: 'Link', run: function () { window.open('https://www.linkedin.com/in/kennedykinyanjui/', '_blank', 'noopener'); } },
+				{ label: 'Open GitHub Profile', group: 'Link', run: function () { window.open('https://github.com/kennedykinyanjui', '_blank', 'noopener'); } }
+			];
+
+			var filtered = commands.slice();
+
+			var renderCommands = function () {
+				if (!cmdList) return;
+				cmdList.innerHTML = '';
+				if (!filtered.length) {
+					cmdList.innerHTML = '<li class="cmd__empty">No matching commands</li>';
+					return;
+				}
+				filtered.forEach(function (cmd, idx) {
+					var li = document.createElement('li');
+					li.className = 'cmd__item' + (idx === activeIdx ? ' is-selected' : '');
+					li.setAttribute('role', 'option');
+					li.setAttribute('aria-selected', idx === activeIdx ? 'true' : 'false');
+					li.innerHTML = '<span>' + cmd.label + '</span><span class="cmd__group">' + cmd.group + '</span>';
+					li.addEventListener('mouseenter', function () {
+						activeIdx = idx;
+						renderCommands();
+					});
+					li.addEventListener('click', function () {
+						closeCmd();
+						cmd.run();
+					});
+					cmdList.appendChild(li);
+				});
+			};
+
+			var openCmd = function () {
+				if (!cmdModal) return;
+				closeDrawer();
+				cmdModal.hidden = false;
+				document.body.style.overflow = 'hidden';
+				cmdInput.value = '';
+				filtered = commands.slice();
+				activeIdx = 0;
+				renderCommands();
+				cmdInput.focus();
+			};
+
+			var closeCmd = function () {
+				if (!cmdModal || cmdModal.hidden) return;
+				cmdModal.hidden = true;
+				document.body.style.overflow = '';
+			};
+
+			if (openCmdBtn) openCmdBtn.addEventListener('click', openCmd);
+			document.querySelectorAll('[data-close-modal]').forEach(function (el) {
+				el.addEventListener('click', closeCmd);
+			});
+
+			if (cmdInput) {
+				cmdInput.addEventListener('input', function () {
+					var q = cmdInput.value.trim().toLowerCase();
+					filtered = commands.filter(function (c) {
+						return c.label.toLowerCase().indexOf(q) !== -1 || c.group.toLowerCase().indexOf(q) !== -1;
+					});
+					activeIdx = 0;
+					renderCommands();
+				});
+			}
+
+			document.addEventListener('keydown', function (e) {
+				if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+					e.preventDefault();
+					if (cmdModal && !cmdModal.hidden) closeCmd(); else openCmd();
+					return;
+				}
+				if (e.key === 'Escape') {
+					closeCmd();
+					closeDrawer();
+					return;
+				}
+				if (cmdModal && !cmdModal.hidden && filtered.length) {
+					if (e.key === 'ArrowDown') {
+						e.preventDefault();
+						activeIdx = (activeIdx + 1) % filtered.length;
+						renderCommands();
+					} else if (e.key === 'ArrowUp') {
+						e.preventDefault();
+						activeIdx = (activeIdx - 1 + filtered.length) % filtered.length;
+						renderCommands();
+					} else if (e.key === 'Enter') {
+						e.preventDefault();
+						var picked = filtered[activeIdx];
+						closeCmd();
+						if (picked) picked.run();
+					}
+				}
+			});
+
+			// Experience focus filter
+			var filterBtns = document.querySelectorAll('.filter-pill');
+			var roleItems = document.querySelectorAll('.roles > .role');
+			filterBtns.forEach(function (btn) {
+				btn.addEventListener('click', function () {
+					var filter = btn.getAttribute('data-filter');
+					filterBtns.forEach(function (b) {
+						var on = b === btn;
+						b.classList.toggle('is-active', on);
+						b.setAttribute('aria-selected', on ? 'true' : 'false');
+					});
+					roleItems.forEach(function (roleEl) {
+						var visibleCount = 0;
+						roleEl.querySelectorAll('.role__points li').forEach(function (li) {
+							var tags = (li.getAttribute('data-tags') || '').split(' ');
+							var show = filter === 'all' || tags.indexOf(filter) !== -1;
+							li.hidden = !show;
+							if (show) visibleCount += 1;
+						});
+						roleEl.hidden = visibleCount === 0;
+					});
+				});
+			});
+
+			// Live Nairobi (EAT) local clock
+			var clockEl = document.getElementById('nairobi-clock');
+			if (clockEl) {
+				var updateClock = function () {
+					try {
+						var formatted = new Intl.DateTimeFormat('en-GB', {
+							timeZone: 'Africa/Nairobi',
+							hour: '2-digit',
+							minute: '2-digit',
+							second: '2-digit',
+							hour12: false
+						}).format(new Date());
+						clockEl.textContent = formatted + ' EAT';
+					} catch (e) {
+						clockEl.textContent = 'UTC+3 · EAT';
+					}
+				};
+				updateClock();
+				setInterval(updateClock, 1000);
+			}
+
+			// Nav active section highlighting
 			var links = Array.prototype.slice.call(document.querySelectorAll('.nav__links a'));
 			var sections = links
 				.map(function (link) { return document.querySelector(link.getAttribute('href')); })
 				.filter(Boolean);
 
-			if (!('IntersectionObserver' in window) || !sections.length) return;
+			var setActiveNav = function (id) {
+				links.forEach(function (link) {
+					var active = link.getAttribute('href') === '#' + id;
+					link.classList.toggle('is-active', active);
+					if (active) {
+						link.setAttribute('aria-current', 'true');
+					} else {
+						link.removeAttribute('aria-current');
+					}
+				});
+			};
 
-			var observer = new IntersectionObserver(function (entries) {
-				entries.forEach(function (entry) {
-					if (!entry.isIntersecting) return;
-					links.forEach(function (link) {
-						var active = link.getAttribute('href') === '#' + entry.target.id;
-						link.classList.toggle('is-active', active);
-						if (active) {
-							link.setAttribute('aria-current', 'true');
-						} else {
-							link.removeAttribute('aria-current');
+			if (sections.length) {
+				var updateActiveNav = function () {
+					var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+					if (atBottom) {
+						setActiveNav(sections[sections.length - 1].id);
+						return;
+					}
+					var current = sections[0].id;
+					var threshold = window.innerHeight * 0.35;
+					sections.forEach(function (section) {
+						if (section.getBoundingClientRect().top <= threshold) {
+							current = section.id;
 						}
 					});
-				});
-			}, { rootMargin: '-45% 0px -50% 0px' });
+					setActiveNav(current);
+				};
+				window.addEventListener('scroll', updateActiveNav, { passive: true });
+				updateActiveNav();
+			}
 
-			sections.forEach(function (section) { observer.observe(section); });
+			// Scroll-triggered reveals
+			var reveals = document.querySelectorAll('.reveal');
+			if (!reducedMotion && 'IntersectionObserver' in window && reveals.length) {
+				var revealObserver = new IntersectionObserver(function (entries) {
+					entries.forEach(function (entry) {
+						if (!entry.isIntersecting) return;
+						entry.target.classList.add('is-visible');
+						revealObserver.unobserve(entry.target);
+					});
+				}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+				reveals.forEach(function (el) { revealObserver.observe(el); });
+			} else {
+				reveals.forEach(function (el) { el.classList.add('is-visible'); });
+			}
 		}());
 	</script>
 

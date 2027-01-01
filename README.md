@@ -1,6 +1,6 @@
 # kennedykinyanjui.github.io
 
-Personal site and CV for Kennedy Kinyanjui — platform engineer, Nairobi, Kenya.
+Personal site and CV for Kennedy Kinyanjui — Cloud, DevSecOps & SRE leader, Nairobi, Kenya.
 
 Live at **https://kennedykinyanjui.github.io**
 
@@ -61,12 +61,12 @@ Dark, typographic, deliberately plain. The rules worth keeping:
 
 ## Editing notes
 
-- **Sections are anchor targets.** The nav links to `#about`, `#experience`,
-  `#competencies` and `#contact`. The nav highlighting reads those same `href`s,
+- **Sections are anchor targets.** The nav links to `#about`, `#systems`, `#experience`,
+  `#competencies`, `#education` and `#contact`. The nav highlighting reads those same `href`s,
   so renaming a section `id` means updating the nav link in the same change.
   `scroll-margin-top` keeps headings clear of the sticky nav.
-- **Content tracks the CV.** The About summary, Competencies and Experience
-  sections are transcribed from the current CV. When the CV changes, update
+- **Content tracks the CV.** The About summary, Experience, Competencies and
+  Education sections are transcribed from the current CV. When the CV changes, update
   those together with the hero role, the `<head>` metadata, the JSON-LD block
   and `og.jpg`, so the page, the preview card and the CV never disagree.
 - **`og.jpg` is generated, not hand-drawn.** It is a 1200x630 render of an SVG.
